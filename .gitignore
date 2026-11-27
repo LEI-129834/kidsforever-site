@@ -1,0 +1,10 @@
+# Ficheiros de sistema operativo
+Thumbs.db
+desktop.ini
+**/desktop.ini
+.DS_Store
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp

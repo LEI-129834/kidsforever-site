@@ -1,362 +1,563 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AKIDS - OTL e Centro de Estudos</title>
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+    <title>AKIDS — Associação Klub Infância, Desporto e Sabedoria | Apoio ao Estudo 1.º ao 9.º Ano</title>
+    <meta name="description" content="Associação sem fins lucrativos na Quinta do Anjo dedicada ao Apoio ao Estudo e Explicações do 1.º ao 9.º ano, Desporto, OTL de Férias e Transporte Escolar.">
+    <meta name="theme-color" content="#00898e">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:title" content="AKIDS — Associação Klub Infância, Desporto e Sabedoria">
+    <meta property="og:description" content="Apoio ao Estudo do 1.º ao 9.º ano, OTL, Desporto e Desenvolvimento Integral na Quinta do Anjo.">
+    <meta property="og:image" content="images/logo.png">
+
     <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="assets/css/styles.css">
 
-    <style>
-        /* --- TEMA CIANO / TURQUESA --- */
-        :root {
-            /* Cor principal: Um azul esverdeado (Turquesa) */
-            --cor-primaria-otl: #00aeb3;
-            /* Cor de fundo suave (um ciano muito clarinho) */
-            --cor-fundo-hero: #e6f9fa;
-            --cor-texto-escuro: #333333;
-        }
-
-        /* OVERRIDES DO BOOTSTRAP (Para aplicar as tuas cores) */
-        
-        /* Fundo dos botões e navbar */
-        .bg-primary {
-            background-color: var(--cor-primaria-otl) !important;
-        }
-
-        /* Cor dos textos e ícones principais */
-        .text-primary {
-            color: var(--cor-primaria-otl) !important;
-        }
-
-        /* Botões */
-        .btn-primary {
-            background-color: var(--cor-primaria-otl) !important;
-            border-color: var(--cor-primaria-otl) !important;
-            font-weight: bold;
-        }
-        .btn-primary:hover {
-            background-color: #008c91 !important; /* Um pouco mais escuro ao passar o rato */
-            border-color: #008c91 !important;
-        }
-        .btn-inscricoes {
-            background-color: white !important;
-            color: #008c91 !important;
-            padding: 8px 16px !important;
-            border-radius: 20px !important;
-            display: inline-block;
-            text-decoration: none;
-        }
-
-        /* Ícones de serviços com outras cores para dar vida (mantive o verde e laranja originais) */
-        .text-success { color: #28a745 !important; }
-        .text-warning { color: #ffc107 !important; }
-
-        /* ESTILO DO LAYOUT */
-        .hero-section {
-            background-color: var(--cor-fundo-hero);
-            padding: 100px 0;
-            border-bottom: 5px solid var(--cor-primaria-otl); /* Linha decorativa no fundo do hero */
-        }
-        
-        .card-service {
-            transition: transform 0.3s;
-            border: none;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            border-top: 4px solid var(--cor-primaria-otl);
-            background: white;
-        }
-        .card-service:hover {
-            transform: translateY(-5px);
-        }
-
-        /* Navbar ajustada */
-        .navbar-brand img {
-            max-height: 50px; /* Garante que o logo não fica gigante */
-            width: auto;
-        }
-
-        /* Rodapé */
-        /* Restaura a hero-section para o fundo azul base e aumenta o padding inferior */
-        .hero-section {
-            background-color: var(--cor-fundo-hero);
-            padding: 120px 0 60px 0;
-            border-bottom: 5px solid var(--cor-primaria-otl);
-            position: relative;
-        }
-
-        /* --- CARROSSEL HORIZONTAL --- */
-        .hero-gallery-wrapper {
-            position: relative;
-            max-width: 900px;
-            margin: 50px auto 0; /* Espaço entre o botão e a galeria */
-            display: flex;
-            align-items: center;
-            padding: 0 50px; /* Espaço para as setas não ficarem em cima das fotos */
-        }
-
-        .hero-gallery-track {
-            display: flex;
-            gap: 15px;
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            padding: 10px 5px;
-            /* Esconder a barra de scroll nativa para ficar limpo */
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none;  /* IE/Edge */
-        }
-        .hero-gallery-track::-webkit-scrollbar {
-            display: none; /* Chrome/Safari */
-        }
-
-        /* A SOLUÇÃO TÉCNICA PARA FOTOS DE TAMANHOS DIFERENTES */
-        .hero-gallery-img {
-            width: 160px;
-            height: 160px;
-            object-fit: cover; /* Obriga a foto a preencher a caixa de 160x160 sem esmagar */
-            border-radius: 12px;
-            border: 3px solid white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            flex-shrink: 0; /* Impede que o flexbox esmague as imagens */
-            transition: transform 0.2s ease;
-            background-color: #ddd; /* Placeholder enquanto carrega */
-        }
-        .hero-gallery-img:hover {
-            transform: translateY(-5px);
-        }
-
-        /* Botões das setas */
-        .gallery-btn {
-            position: absolute;
-            background: var(--cor-primaria-otl);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 45px;
-            height: 45px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            z-index: 10;
-            top: 50%;
-            transform: translateY(-50%);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            transition: background 0.2s;
-        }
-        .gallery-btn:hover {
-            background: #008c91;
-        }
-        .gallery-btn-left { left: 0; }
-        .gallery-btn-right { right: 0; }
-    </style>
+    <!-- Dados Estruturados Schema.org (Associação Sem Fins Lucrativos & Educação) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["NGO", "EducationalOrganization"],
+      "name": "AKIDS - Associação Klub Infância, Desporto e Sabedoria",
+      "alternateName": "AKIDS",
+      "nonprofitStatus": "NonprofitType",
+      "description": "Associação sem fins lucrativos de Apoio ao Estudo (1.º ao 9.º ano), OTL, Desporto e Desenvolvimento Infantil na Quinta do Anjo.",
+      "email": "kidsforeverquintadoanjo@gmail.com",
+      "telephone": "+351917332361",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua João de Deus 57A",
+        "postalCode": "2950-731",
+        "addressLocality": "Quinta do Anjo",
+        "addressRegion": "Setúbal",
+        "addressCountry": "PT"
+      },
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:30",
+        "closes": "18:30"
+      }],
+      "sameAs": [
+        "https://www.instagram.com/akids_klub_quinta_do_anjo/",
+        "https://www.facebook.com/profile.php?id=100066275063056"
+      ]
+    }
+    </script>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm fixed-top">
+    <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo principal</a>
+
+    <!-- Barra Institucional de Topo -->
+    <div class="topbar d-none d-lg-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-4">
+                <span><i class="fas fa-location-dot text-warning me-1"></i> Rua João de Deus 57A, Quinta do Anjo</span>
+                <a href="tel:+351917332361"><i class="fas fa-phone me-1"></i> +351 917 332 361</a>
+                <a href="mailto:kidsforeverquintadoanjo@gmail.com"><i class="fas fa-envelope me-1"></i> kidsforeverquintadoanjo@gmail.com</a>
+            </div>
+            <div data-open-status aria-live="polite">
+                <span class="status-dot is-open"></span>
+                <span>Seg–Sex: 07h30–18h30</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegação Principal -->
+    <nav class="navbar navbar-expand-lg site-navbar sticky-top" aria-label="Navegação principal">
         <div class="container">
-            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
-                <img src="images/logo.png" alt="Logo Kids Forever" class="me-2">
-                AKIDS
+            <a class="brand-lockup" href="index.html">
+                <span class="brand-logo-wrap">
+                    <img src="images/logo.png" alt="Logótipo AKIDS" width="40" height="40">
+                </span>
+                <span class="brand-text">
+                    <span class="brand-title">AKIDS</span>
+                    <span class="brand-subtitle">Associação Sem Fins Lucrativos</span>
+                </span>
             </a>
-            
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar menu de navegação">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="#">Início</a></li>
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Início</a></li>
                     <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre Nós</a></li>
                     <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
-                    <li class="nav-item"><a class="nav-link fw-bold" href="galeria.html">Galeria</a></li>
-                    <li class="nav-item"><a class="nav-link btn-inscricoes fw-bold" href="inscricoes.html">Inscrições</a></li>
-                    <!--<li class="nav-item"><a class="nav-link fw-bold text-warning" href="inscricoes.html">Inscrições</a></li>-->
+                    <li class="nav-item"><a class="nav-link" href="parcerias.html">Parcerias <span class="badge-nav-new">Novo</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeria.html">Galeria</a></li>
+                    <li class="nav-item ms-lg-2"><a class="nav-link btn-nav-cta" href="inscricoes.html"><i class="fas fa-pen-to-square me-1"></i> Inscrições</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <header class="hero-section text-center mt-5">
-        <div class="container py-4">
-            <!-- Textos originais restaurados -->
-            <h1 class="display-4 fw-bold text-primary">Bem-vindo ao AKIDS</h1>
-            <h1 class="display-4 fw-bold text-primary">📖<strong>A</strong>ssociação <strong>K</strong>lub de <strong>I</strong>nfância <strong>D</strong>esporto e <strong>S</strong>abedoria💡</h1>
-            <p class="lead text-secondary mb-4">O melhor acompanhamento escolar e tempos livres para o seu filho.</p>
-            <a href="#contactos" class="btn btn-primary btn-lg rounded-pill px-5 shadow">
-                Fale Connosco
-            </a>
-
-            <!-- Novo bloco do Carrossel -->
-            <div class="hero-gallery-wrapper">
-                <button class="gallery-btn gallery-btn-left" id="scrollLeft">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                
-                <div class="hero-gallery-track" id="galleryTrack">
-                    <!-- O JavaScript vai injetar as tags <img> aqui dentro -->
+    <main id="conteudo-principal">
+        <!-- Hero Section -->
+        <header class="hero-home text-center">
+            <div class="container">
+                <div class="eyebrow-badge">
+                    <i class="fas fa-heart text-danger"></i>
+                    <span>Associação Sem Fins Lucrativos • 1.º ao 9.º Ano Escolar</span>
                 </div>
-                
-                <button class="gallery-btn gallery-btn-right" id="scrollRight">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
+
+                <h1 class="hero-title mx-auto" style="max-width: 880px;">
+                    Aprender com rigor, crescer com <span class="highlight-teal">alegria, desporto e sabedoria</span>.
+                </h1>
+
+                <div class="acronym-pills" aria-label="Significado de AKIDS">
+                    <span class="acronym-pill"><strong class="text-primary">A</strong>ssociação</span>
+                    <span class="acronym-pill"><strong class="text-info">K</strong>lub</span>
+                    <span class="acronym-pill"><strong class="text-danger">I</strong>nfância</span>
+                    <span class="acronym-pill"><strong class="text-success">D</strong>esporto</span>
+                    <span class="acronym-pill"><strong class="text-warning">S</strong>abedoria</span>
+                </div>
+
+                <p class="lead text-muted mx-auto mb-4" style="max-width: 700px;">
+                    Acompanhamos crianças e jovens do <strong>1.º ao 9.º ano</strong> na Quinta do Anjo com apoio ao estudo personalizado, atividades desportivas, férias pedagógicas e uma rede de parceiros clínicos especializados.
+                </p>
+
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a href="inscricoes.html" class="btn btn-primary btn-lg">
+                        <i class="fas fa-graduation-cap me-2"></i> Inscrever Educando
+                    </a>
+                    <a href="servicos.html" class="btn btn-outline-primary btn-lg">
+                        Conhecer Serviços &amp; Horários
+                    </a>
+                </div>
+
+                <!-- Carrossel Interativo de Momentos AKIDS -->
+                <div class="hero-gallery-wrapper" aria-label="Momentos em destaque na AKIDS">
+                    <button type="button" class="gallery-btn gallery-btn-left" id="scrollLeft" aria-label="Deslocar fotografias para a esquerda">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <div class="hero-gallery-track" id="galleryTrack">
+                        <!-- Imagens geradas de forma segura e lazy em assets/js/main.js -->
+                    </div>
+
+                    <button type="button" class="gallery-btn gallery-btn-right" id="scrollRight" aria-label="Deslocar fotografias para a direita">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Métricas de Confiança -->
+                <div class="trust-strip text-start">
+                    <div class="row g-3">
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="trust-item">
+                                <div class="trust-icon icon-teal"><i class="fas fa-book-open-reader"></i></div>
+                                <div>
+                                    <div class="fw-bold text-dark">1.º ao 9.º Ano</div>
+                                    <div class="small text-muted">1.º, 2.º e 3.º Ciclos do Básico</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="trust-item">
+                                <div class="trust-icon icon-amber"><i class="fas fa-clock"></i></div>
+                                <div>
+                                    <div class="fw-bold text-dark">07h30 às 18h30</div>
+                                    <div class="small text-muted">Horário alargado p/ famílias</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="trust-item">
+                                <div class="trust-icon icon-green"><i class="fas fa-van-shuttle"></i></div>
+                                <div>
+                                    <div class="fw-bold text-dark">Transporte Seguro</div>
+                                    <div class="small text-muted">Recolha nas escolas próximas</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="trust-item">
+                                <div class="trust-icon icon-purple"><i class="fas fa-hand-holding-medical"></i></div>
+                                <div>
+                                    <div class="fw-bold text-dark">Rede Multidisciplinar</div>
+                                    <div class="small text-muted">Parceria Clínica Sons da Fala</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <section id="servicos" class="py-5 bg-white">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="fw-bold text-primary">O Que Oferecemos</h2>
-                <p class="text-muted">Um espaço seguro para aprender e brincar.</p>
+        <!-- Acompanhamento por Ciclo Escolar -->
+        <section class="section-padding bg-white">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">Percurso Educativo Completo</span>
+                    <h2>Apoio ao Estudo adaptado a cada etapa escolar</h2>
+                    <p class="text-muted mb-0">
+                        Do início da alfabetização até às Provas Finais do 9.º ano, ajustamos o método de estudo à maturidade e às metas de cada aluno.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-4 reveal">
+                        <div class="cycle-card">
+                            <span class="cycle-badge icon-teal">1.º Ciclo • 1.º ao 4.º Ano</span>
+                            <h3 class="h4">Bases Sólidas &amp; Autonomia</h3>
+                            <p class="text-muted small">
+                                Criamos rotinas positivas de trabalho num ambiente acolhedor, despertando a curiosidade e o gosto por aprender desde cedo.
+                            </p>
+                            <ul class="check-list mt-auto">
+                                <li>Orientação diária nos Trabalhos de Casa (TPC)</li>
+                                <li>Consolidação de Português, Matemática e Estudo do Meio</li>
+                                <li>Estímulo da leitura, caligrafia e atenção</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 reveal">
+                        <div class="cycle-card">
+                            <span class="cycle-badge icon-amber">2.º Ciclo • 5.º e 6.º Ano</span>
+                            <h3 class="h4">Organização &amp; Transição</h3>
+                            <p class="text-muted small">
+                                Apoiamos a transição para múltiplos professores e disciplinas, ensinando técnicas de resumo, planeamento semanal e gestão do tempo.
+                            </p>
+                            <ul class="check-list mt-auto">
+                                <li>Métodos de estudo ativo e esquematização</li>
+                                <li>Preparação estruturada para fichas de avaliação</li>
+                                <li>Reforço em Ciências, História, Inglês e Matemática</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 reveal">
+                        <div class="cycle-card">
+                            <span class="cycle-badge icon-green">3.º Ciclo • 7.º ao 9.º Ano</span>
+                            <h3 class="h4">Rigor &amp; Preparação de Exames</h3>
+                            <p class="text-muted small">
+                                Acompanhamento exigente e próximo para jovens do 3.º ciclo, focado na superação de dificuldades específicas e sucesso nas Provas Finais.
+                            </p>
+                            <ul class="check-list mt-auto">
+                                <li>Explicações e resolução de provas-modelo</li>
+                                <li>Preparação intensiva para Exames Nacionais de 9.º ano</li>
+                                <li>Confiança académica para o ingresso no Secundário</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="row g-4">
-                
-                <div class="col-md-4">
-                    <div class="card card-service h-100 p-4 text-center">
-                        <div class="mb-3 text-primary"><i class="fas fa-book-reader fa-3x"></i></div>
-                        <h4 class="card-title fw-bold">Apoio ao Estudo</h4>
-                        <p class="card-text text-secondary">Acompanhamento nos TPC's e preparação para testes e Exames, do 1º ao 9º ano, com professores dedicados.</p>
-                    </div>
+        <!-- O Que Oferecemos (Valências) -->
+        <section id="servicos" class="section-padding">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">Vida Associativa AKIDS</span>
+                    <h2>Muito mais do que um Centro de Estudos</h2>
+                    <p class="text-muted mb-0">
+                        Enquanto associação sem fins lucrativos, reinvestimos toda a nossa dedicação no bem-estar físico, intelectual e emocional das crianças.
+                    </p>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card card-service h-100 p-4 text-center">
-                        <div class="mb-3 text-success"><i class="fas fa-shapes fa-3x"></i></div>
-                        <h4 class="card-title fw-bold">Ocupações de Tempos Livres</h4>
-                        <p class="card-text text-secondary">Jogos, Excursões, Workshops e muita diversão para as férias e pausas letivas.</p>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div class="feature-card">
+                            <div class="icon-box icon-teal"><i class="fas fa-book-reader"></i></div>
+                            <h3 class="h5">Estudo Acompanhado</h3>
+                            <p class="text-muted small mb-0">
+                                Grupos equilibrados e professores atentos para esclarecer dúvidas em tempo útil e promover o mérito escolar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div class="feature-card">
+                            <div class="icon-box icon-green"><i class="fas fa-futbol"></i></div>
+                            <h3 class="h5">Desporto &amp; Movimento</h3>
+                            <p class="text-muted small mb-0">
+                                Atividades motoras, jogos cooperativos e ar livre que combatem o sedentarismo e fortalecem o espírito de equipa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div class="feature-card">
+                            <div class="icon-box icon-amber"><i class="fas fa-sun"></i></div>
+                            <h3 class="h5">OTL &amp; Férias Ativas</h3>
+                            <p class="text-muted small mb-0">
+                                Programas inesquecíveis no Natal, Páscoa e Verão com excursões, praia, oficinas criativas e novas amizades.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div class="feature-card">
+                            <div class="icon-box icon-coral"><i class="fas fa-bus-simple"></i></div>
+                            <h3 class="h5">Transporte Escolar</h3>
+                            <p class="text-muted small mb-0">
+                                Recolha pontual e segura nos estabelecimentos escolares da zona, garantindo tranquilidade diária aos pais.
+                            </p>
+                        </div>
                     </div>
                 </div>
-
-                <div class="col-md-4">
-                    <div class="card card-service h-100 p-4 text-center">
-                        <div class="mb-3 text-warning"><i class="fas fa-bus fa-3x"></i></div>
-                        <h4 class="card-title fw-bold">Transporte Escolar</h4>
-                        <p class="card-text text-secondary">Recolha nas escolas próximas com segurança e pontualidade garantida.</p>
-                    </div>
-                </div>
-
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contactos" class="py-5" style="background-color: var(--cor-fundo-hero);">
-        <div class="container">
-            <div class="row align-items-center g-5">
-                <div class="col-md-6">
-                    <h2 class="fw-bold text-primary mb-4">Visite-nos</h2>
-                    
-                    <div class="d-flex align-items-center mb-3">
-                        <i class="fas fa-map-marker-alt text-danger fa-lg me-3"></i>
-                        <span>Rua João de Deus 57A, 2950-731 Quinta do Anjo</span>
-                    </div>
-                    
-                    <div class="d-flex align-items-center mb-3">
-                        <i class="fas fa-phone text-success fa-lg me-3"></i>
-                        <span>+351 917 332 361 ou +351 928 024 286</span>
-                    </div>
-                    
-                    <div class="d-flex align-items-center mb-3">
-                        <i class="fas fa-envelope text-primary fa-lg me-3"></i>
-                        <a href="mailto:kidsforeverquintadoanjo@gmail.com" class="text-decoration-none text-dark">
-                            kidsforeverquintadoanjo@gmail.com
-                        </a>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="bg-white p-4 rounded shadow-sm text-center">
-                        <h5 class="fw-bold mb-4 text-primary">Fale Connosco Agora</h5>
-                        <p class="text-muted mb-4">Escolha a forma mais prática para si:</p>
-        
-                        <div class="d-grid gap-3">
-            
-                            <a href="tel:+351917332361" class="btn btn-outline-success btn-lg">
-                                <i class="fas fa-phone-alt me-2"></i> Ligar (917 332 361)
-                            </a>
-
-                            <a href="https://wa.me/351917332361" target="_blank" class="btn btn-outline-success btn-lg">
-                                <i class="fab fa-whatsapp me-2"></i> Mensagem WhatsApp
-                            </a>
-
-                            <a href="mailto:kidsforeverquintadoanjo@gmail.com" class="btn btn-outline-primary btn-lg">
-                                <i class="fas fa-envelope me-2"></i> Enviar Email
+        <!-- Destaque Nova Parceria: Clínica Sons da Fala -->
+        <section class="py-4">
+            <div class="container">
+                <div class="partner-teaser-banner reveal">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-8">
+                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2 fw-bold mb-3">
+                                <i class="fas fa-handshake me-1"></i> Nova Parceria Institucional
+                            </span>
+                            <h2 class="text-white mb-3">AKIDS &times; Clínica Sons da Fala</h2>
+                            <p class="text-white-50 mb-3" style="font-size: 1.03rem;">
+                                Estabelecemos uma parceria estratégica com a <strong class="text-white">Clínica Sons da Fala</strong> para apoiar os nossos alunos e famílias nas áreas de <strong class="text-white">Terapia da Fala, Psicologia, Desenvolvimento Infantil, Terapia Ocupacional e Psicomotricidade</strong>.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-white bg-opacity-10 text-white fw-normal px-3 py-2">Terapia da Fala</span>
+                                <span class="badge bg-white bg-opacity-10 text-white fw-normal px-3 py-2">Psicologia &amp; Pedopsiquiatria</span>
+                                <span class="badge bg-white bg-opacity-10 text-white fw-normal px-3 py-2">Desenvolvimento &amp; Educação Especial</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 text-lg-end">
+                            <a href="parcerias.html" class="btn btn-light btn-lg fw-bold text-dark shadow">
+                                Conhecer Parceria <i class="fas fa-arrow-right ms-2"></i>
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer class="bg-dark text-white text-center py-4">
-        <p class="m-0 small">&copy; 2026 AKIDS. Criado com carinho.</p>
+        <!-- Perguntas Frequentes (FAQ) -->
+        <section class="section-padding bg-white">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">Esclarecimento de Dúvidas</span>
+                    <h2>Perguntas Frequentes das Famílias</h2>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 reveal">
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item border rounded-4 mb-3 overflow-hidden shadow-xs">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                                        Que anos de escolaridade são acompanhados na AKIDS?
+                                    </button>
+                                </h3>
+                                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Acompanhamos crianças e jovens desde o <strong>1.º ano até ao 9.º ano de escolaridade</strong> (1.º, 2.º e 3.º Ciclos do Ensino Básico), adaptando o apoio diário, explicações e preparação para testes/exames a cada ano escolar.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item border rounded-4 mb-3 overflow-hidden shadow-xs">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">
+                                        Como funciona a recolha e transporte escolar?
+                                    </button>
+                                </h3>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Efetuamos a recolha segura e pontual dos alunos nas escolas próximas da Quinta do Anjo e zonas envolventes, assegurando a deslocação até às nossas instalações de acordo com o horário escolar de cada turma.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item border rounded-4 mb-3 overflow-hidden shadow-xs">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">
+                                        É possível inscrever apenas para as Férias (Natal, Páscoa ou Verão)?
+                                    </button>
+                                </h3>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Sim! Além do acompanhamento letivo anual, organizamos programas de OTL nas pausas letivas abertos à comunidade mediante disponibilidade de vagas. Consulte a página de <a href="inscricoes.html" class="fw-bold">Inscrições</a>.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item border rounded-4 overflow-hidden shadow-xs">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">
+                                        E se o meu educando necessitar de Terapia da Fala ou Psicologia?
+                                    </button>
+                                </h3>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Graças à nossa parceria institucional com a <strong>Clínica Sons da Fala</strong>, apoiamos as famílias no encaminhamento especializado e trabalhamos em articulação pedagógica. Saiba mais em <a href="parcerias.html" class="fw-bold">Parcerias</a>.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contactos & Localização -->
+        <section id="contactos" class="section-padding" style="background-color: var(--akids-primary-tint);">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6 reveal">
+                        <span class="section-kicker">Contacto Direto</span>
+                        <h2 class="mb-3">Venha conhecer o nosso espaço na Quinta do Anjo</h2>
+                        <p class="text-muted mb-4">
+                            Teremos todo o gosto em receber a sua família, mostrar as nossas salas de estudo e apresentar a equipa pedagógica.
+                        </p>
+
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <div class="trust-icon icon-coral"><i class="fas fa-location-dot"></i></div>
+                            <div>
+                                <div class="fw-bold text-dark">Morada</div>
+                                <div class="text-muted">Rua João de Deus, n.º 57A, 2950-731 Quinta do Anjo</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <div class="trust-icon icon-green"><i class="fas fa-phone-volume"></i></div>
+                            <div>
+                                <div class="fw-bold text-dark">Telefones (Rede Móvel Nacional)</div>
+                                <div class="text-muted">
+                                    <a href="tel:+351917332361" class="text-decoration-none fw-semibold">+351 917 332 361</a> &bull;
+                                    <a href="tel:+351928024286" class="text-decoration-none fw-semibold">+351 928 024 286</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start gap-3 mb-4">
+                            <div class="trust-icon icon-teal"><i class="fas fa-envelope-open-text"></i></div>
+                            <div>
+                                <div class="fw-bold text-dark">Correio Eletrónico</div>
+                                <a href="mailto:kidsforeverquintadoanjo@gmail.com" class="text-decoration-none fw-semibold">
+                                    kidsforeverquintadoanjo@gmail.com
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="tel:+351917332361" class="btn btn-primary">
+                                <i class="fas fa-phone me-2"></i> Ligar Agora
+                            </a>
+                            <a href="https://wa.me/351917332361" target="_blank" rel="noopener noreferrer" class="btn btn-success text-white">
+                                <i class="fab fa-whatsapp me-2"></i> WhatsApp
+                            </a>
+                            <a href="mailto:kidsforeverquintadoanjo@gmail.com" class="btn btn-outline-primary">
+                                <i class="fas fa-envelope me-2"></i> Enviar Email
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 reveal">
+                        <div class="consent-map-box shadow-sm"
+                             data-consent-map="https://maps.google.com/maps?q=Rua%20Jo%C3%A3o%20de%20Deus%2057A%2C%202950-731%20Quinta%20do%20Anjo&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                             data-map-title="Localização da AKIDS na Quinta do Anjo">
+                            <div style="max-width: 400px;">
+                                <div class="icon-box icon-teal mx-auto mb-3"><i class="fas fa-map-location-dot"></i></div>
+                                <h3 class="h5 fw-bold">Mapa Interativo Protegido</h3>
+                                <p class="small text-muted mb-3">
+                                    Para proteger a sua privacidade (RGPD), o mapa do Google Maps só é carregado após a sua autorização.
+                                </p>
+                                <div class="d-flex flex-wrap justify-content-center gap-2">
+                                    <button type="button" class="btn btn-sm btn-primary" data-enable-external-media>
+                                        <i class="fas fa-check me-1"></i> Ativar Mapa Interativo
+                                    </button>
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Rua+Jo%C3%A3o+de+Deus+57A+2950-731+Quinta+do+Anjo" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+                                        Abrir no Google Maps <i class="fas fa-arrow-up-right-from-square ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé Institucional -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="brand-logo-wrap">
+                            <img src="images/logo.png" alt="Logótipo AKIDS" width="40" height="40">
+                        </span>
+                        <div>
+                            <h5 class="mb-0">AKIDS</h5>
+                            <small class="text-info">Associação Klub Infância, Desporto e Sabedoria</small>
+                        </div>
+                    </div>
+                    <p class="small mb-3">
+                        Associação sem fins lucrativos dedicada ao acompanhamento pedagógico, desportivo e humano de crianças e jovens do 1.º ao 9.º ano na Quinta do Anjo.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="https://www.instagram.com/akids_klub_quinta_do_anjo/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram AKIDS"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=100066275063056" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook AKIDS"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/351917332361" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp AKIDS"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:kidsforeverquintadoanjo@gmail.com" class="footer-social-link" aria-label="Email AKIDS"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <h6>Navegação</h6>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="servicos.html">Serviços &amp; Horários</a></li>
+                        <li><a href="parcerias.html">Parcerias</a></li>
+                        <li><a href="galeria.html">Galeria</a></li>
+                        <li><a href="inscricoes.html">Inscrições</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <h6>Valências</h6>
+                    <ul class="footer-links">
+                        <li><a href="servicos.html">Apoio ao Estudo (1.º ao 9.º ano)</a></li>
+                        <li><a href="servicos.html">Explicações &amp; Preparação Exames</a></li>
+                        <li><a href="servicos.html">OTL &amp; Férias Desportivas</a></li>
+                        <li><a href="servicos.html">Transporte Escolar Seguro</a></li>
+                        <li><a href="parcerias.html">Parceria Clínica Sons da Fala</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3">
+                    <h6>Contactos</h6>
+                    <ul class="footer-links small">
+                        <li><i class="fas fa-location-dot me-2 text-info"></i>Rua João de Deus 57A, 2950-731 Quinta do Anjo</li>
+                        <li><i class="fas fa-phone me-2 text-info"></i><a href="tel:+351917332361">+351 917 332 361</a> / <a href="tel:+351928024286">928 024 286</a></li>
+                        <li><i class="fas fa-clock me-2 text-info"></i>2.ª a 6.ª feira: 07h30 – 18h30</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+                <div>&copy; 2026 AKIDS — Associação Klub Infância, Desporto e Sabedoria. Todos os direitos reservados.</div>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <a href="privacidade.html" class="footer-link-btn text-white-50">Privacidade &amp; Proteção de Menores</a>
+                    <button type="button" class="footer-link-btn text-white-50" data-open-cookies>Gerir Cookies</button>
+                </div>
+            </div>
+        </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // 1. Configuração dos diretórios
-            const pastas = [
-                { caminho: 'images/pascoa2026/', prefixo: 'pascoa', maxFotos: 15 },
-                { caminho: 'images/verao2025/', prefixo: 'verao', maxFotos: 51 },
-                { caminho: 'images/natal2025/', prefixo: 'natal', maxFotos: 39 },
-                { caminho: 'images/verao2026/', prefixo: 'verao2026', maxFotos: 58 }
-            ];
-
-            let todasImagens = [];
-
-            // 2. Gerar array de caminhos
-            pastas.forEach(pasta => {
-                for (let i = 1; i <= pasta.maxFotos; i++) {
-                    todasImagens.push(`${pasta.caminho}${pasta.prefixo} (${i}).jpg`);
-                }
-            });
-
-            // 3. Shuffle (Fisher-Yates)
-            function baralharArray(array) {
-                for (let i = array.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [array[i], array[j]] = [array[j], array[i]];
-                }
-                return array;
-            }
-
-            // 4. Selecionar 15 fotos aleatórias para o carrossel (aumentei para preencher melhor a calha)
-            const imagensSelecionadas = baralharArray([...todasImagens]).slice(0, 40); // Aumentei para 40 para garantir que temos fotos suficientes mesmo com erros de carregamento
-            const track = document.getElementById('galleryTrack');
-
-            if (!track || imagensSelecionadas.length === 0) return;
-
-            // 5. Injetar imagens no DOM com gestão de erros
-            imagensSelecionadas.forEach(src => {
-                const img = document.createElement('img');
-                img.src = src;
-                img.alt = 'Galeria AKIDS';
-                img.className = 'hero-gallery-img';
-                
-                // Se a foto não existir na pasta, destrói o elemento HTML silenciosamente
-                img.onerror = () => img.remove();
-                
-                track.appendChild(img);
-            });
-
-            // 6. Motor de Scroll Horizontal
-            const btnLeft = document.getElementById('scrollLeft');
-            const btnRight = document.getElementById('scrollRight');
-            const scrollAmount = 200; // Quantidade de pixeis deslocada por clique
-
-            btnLeft.addEventListener('click', () => {
-                track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-            });
-
-            btnRight.addEventListener('click', () => {
-                track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-            });
-        });
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="assets/js/main.js" defer></script>
 </body>
 </html>

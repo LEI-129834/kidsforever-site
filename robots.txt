@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /images/natal2025/
+Disallow: /images/pascoa2026/
+Disallow: /images/verao2025/
+Disallow: /images/verao2026/
