@@ -305,7 +305,7 @@
         collections.forEach(col => {
             for (let i = 1; i <= col.count; i++) {
                 allPhotos.push({
-                    src: `${col.path}${col.prefix} (${i}).jpg`,
+                    src: `${col.path}${col.prefix} (${i}).webp`,
                     label: col.label
                 });
             }
@@ -315,6 +315,9 @@
         const loadedItems = [];
 
         selected.forEach((photo) => {
+            const entry = { src: photo.src, label: photo.label };
+            loadedItems.push(entry);
+
             const img = el('img', {
                 src: photo.src,
                 alt: `${photo.label} — Atividade AKIDS`,
@@ -324,15 +327,18 @@
                 draggable: 'false'
             });
 
-            const entry = { src: photo.src, label: photo.label };
-            loadedItems.push(entry);
-
             img.addEventListener('click', () => {
                 const idx = loadedItems.indexOf(entry);
                 if (idx !== -1) openLightbox(loadedItems, idx);
             });
 
             img.addEventListener('error', () => {
+                if (!img.getAttribute('data-jpg-fallback') && entry.src.endsWith('.webp')) {
+                    img.setAttribute('data-jpg-fallback', '1');
+                    entry.src = entry.src.replace(/\.webp$/, '.jpg');
+                    img.src = entry.src;
+                    return;
+                }
                 const idx = loadedItems.indexOf(entry);
                 if (idx !== -1) loadedItems.splice(idx, 1);
                 img.remove();
@@ -377,7 +383,7 @@
                 const fragment = document.createDocumentFragment();
 
                 for (let i = 1; i <= count; i++) {
-                    const src = `images/${prefix} (${i}).jpg`;
+                    const src = `images/${prefix} (${i}).webp`;
                     const entry = { src, label };
                     items.push(entry);
 
@@ -396,6 +402,12 @@
                     });
 
                     img.addEventListener('error', () => {
+                        if (!img.getAttribute('data-jpg-fallback') && entry.src.endsWith('.webp')) {
+                            img.setAttribute('data-jpg-fallback', '1');
+                            entry.src = entry.src.replace(/\.webp$/, '.jpg');
+                            img.src = entry.src;
+                            return;
+                        }
                         const idx = items.indexOf(entry);
                         if (idx !== -1) items.splice(idx, 1);
                         col.remove();
