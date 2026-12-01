@@ -305,7 +305,8 @@
         collections.forEach(col => {
             for (let i = 1; i <= col.count; i++) {
                 allPhotos.push({
-                    src: `${col.path}${col.prefix} (${i}).webp`,
+                    thumbSrc: `${col.path}thumbs/${col.prefix} (${i}).webp`,
+                    fullSrc: `${col.path}${col.prefix} (${i}).webp`,
                     label: col.label
                 });
             }
@@ -315,13 +316,15 @@
         const loadedItems = [];
 
         selected.forEach((photo) => {
-            const entry = { src: photo.src, label: photo.label };
+            const entry = { src: photo.fullSrc, label: photo.label };
             loadedItems.push(entry);
 
             const img = el('img', {
-                src: photo.src,
+                src: photo.thumbSrc,
                 alt: `${photo.label} — Atividade AKIDS`,
                 className: 'hero-gallery-img protected-photo',
+                width: '175',
+                height: '175',
                 loading: 'lazy',
                 decoding: 'async',
                 draggable: 'false'
@@ -333,8 +336,16 @@
             });
 
             img.addEventListener('error', () => {
-                if (!img.getAttribute('data-jpg-fallback') && entry.src.endsWith('.webp')) {
-                    img.setAttribute('data-jpg-fallback', '1');
+                const step = img.getAttribute('data-fallback-step') || '0';
+                if (step === '0') {
+                    // Se a miniatura ainda não existir, tenta a foto WebP completa
+                    img.setAttribute('data-fallback-step', '1');
+                    img.src = entry.src;
+                    return;
+                }
+                if (step === '1' && entry.src.endsWith('.webp')) {
+                    // Fallback secundário para .jpg
+                    img.setAttribute('data-fallback-step', '2');
                     entry.src = entry.src.replace(/\.webp$/, '.jpg');
                     img.src = entry.src;
                     return;
@@ -382,16 +393,25 @@
                 const items = [];
                 const fragment = document.createDocumentFragment();
 
+                const slashIdx = prefix.lastIndexOf('/');
+                const albumDir = slashIdx !== -1 ? prefix.slice(0, slashIdx) : '';
+                const filePrefix = slashIdx !== -1 ? prefix.slice(slashIdx + 1) : prefix;
+
                 for (let i = 1; i <= count; i++) {
-                    const src = `images/${prefix} (${i}).webp`;
-                    const entry = { src, label };
+                    const fullSrc = `images/${prefix} (${i}).webp`;
+                    const thumbSrc = albumDir
+                        ? `images/${albumDir}/thumbs/${filePrefix} (${i}).webp`
+                        : fullSrc;
+                    const entry = { src: fullSrc, label };
                     items.push(entry);
 
                     const col = el('div', { className: 'col-lg-3 col-md-4 col-6' });
                     const img = el('img', {
-                        src,
+                        src: thumbSrc,
                         alt: `${label} — Fotografia ${i}`,
                         className: 'foto-galeria protected-photo',
+                        width: '240',
+                        height: '200',
                         loading: 'lazy',
                         decoding: 'async',
                         draggable: 'false',
@@ -402,8 +422,14 @@
                     });
 
                     img.addEventListener('error', () => {
-                        if (!img.getAttribute('data-jpg-fallback') && entry.src.endsWith('.webp')) {
-                            img.setAttribute('data-jpg-fallback', '1');
+                        const step = img.getAttribute('data-fallback-step') || '0';
+                        if (step === '0' && thumbSrc !== entry.src) {
+                            img.setAttribute('data-fallback-step', '1');
+                            img.src = entry.src;
+                            return;
+                        }
+                        if ((step === '0' || step === '1') && entry.src.endsWith('.webp')) {
+                            img.setAttribute('data-fallback-step', '2');
                             entry.src = entry.src.replace(/\.webp$/, '.jpg');
                             img.src = entry.src;
                             return;
