@@ -8,3 +8,8 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Ambientes virtuais / Python
+.venv/
+venv/
+__pycache__/

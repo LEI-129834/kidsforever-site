@@ -710,10 +710,11 @@ a:hover {
 }
 
 .partner-logo-emblem {
-    width: 84px;
-    height: 84px;
-    border-radius: 22px;
-    background: rgba(255, 255, 255, 0.96);
+    width: 176px;
+    height: 112px;
+    padding: 0.8rem 1rem;
+    border-radius: 20px;
+    background: #ffffff;
     color: var(--akids-primary);
     display: flex;
     align-items: center;
@@ -721,6 +722,13 @@ a:hover {
     font-size: 2.2rem;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
     flex-shrink: 0;
+}
+
+.partner-logo-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 .specialty-pill {
